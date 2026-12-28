@@ -1,6 +1,6 @@
 [project]
 name = "pycoinos"
-version = "0.2.3"
+version = "0.3.0"
 description = "A python helper for the coinos API"
 readme = "README.md"
 authors = [{ name = "Gaelincho", email = "g43l@proton.me" }]

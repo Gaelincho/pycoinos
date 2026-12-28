@@ -2,14 +2,25 @@ import warnings
 
 import httpx
 
-from .classes import Address, Invoice, Payments, SecretStr, User
+from .classes import Address, Invoice, Payments, SecretStr, User, Payment
 from .constants import BASE_URL, TYPES
 
 
 class Client:
-    def __init__(self, token: str | None = None):
+    def __init__(
+        self,
+        token: str | None = None,
+        username: str | None = None,
+        currency: str | None = None,
+    ):
         self.__token = token
         self._client = httpx.AsyncClient(base_url=BASE_URL)
+        # if username is None:
+        #     username = await self.me().username # here
+        self.username = username
+        # if currency is None:
+        #     currency = await self.me().currency # here
+        self.currency = currency
 
     async def aclose(self):
         await self._client.aclose()
@@ -56,7 +67,8 @@ class Client:
                 "amount": amount,
                 "webhook": webhook,
                 "secret": secret,
-            }
+            },
+            "user": {"username": self.username, "currency": self.currency},
         }
 
         if memo:
@@ -113,6 +125,21 @@ class Client:
             )
 
         raise ValueError("unknown invoice type", data["type"], data)
+
+    async def pay_to_address(self, address: str, amount: float) -> Payment:
+        """Send a payment to a lightning address."""
+
+        resp = await self._client.post(
+            f"/send/{address}/{amount}",
+            headers=self._headers(),
+            json={},
+        )
+        if resp.status_code == 500:
+            raise ValueError(resp.text)
+
+        data = resp.json()
+
+        return Payment(**data)
 
     async def send(self, amount: float, username: str) -> dict:
         """Send an internal payment."""

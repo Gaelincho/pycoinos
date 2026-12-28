@@ -93,6 +93,7 @@ class Invoice(BaseAddress):
     ref: str | None = None
     preimage: str | None = None
     settled: int | None = None
+    prompt: bool | None = None
 
 
 @dataclass

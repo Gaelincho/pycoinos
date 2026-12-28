@@ -27,6 +27,7 @@ The `Client` class has the following methods:
 
 - v0.1.0: Initial release
 - v0.2.0: Added async support with httpx
+- v0.3.0: Added pay_to_address function
 
 ## License
 
