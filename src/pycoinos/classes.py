@@ -45,14 +45,26 @@ class BaseUser:
 
 @dataclass
 class User(BaseUser):
+    autowithdraw: bool | None = None
+    destination: str | None = None
+    email: str | None = None
+    fresh: bool | None = None
     balance: float | None = None
     currencies: list[str] | None = None
     hasnsec: bool | None = None
+    haspin: bool | None = None
     fiat: bool | None = None
+    language: str | None = None
+    nip5: bool | None = None
+    notify: bool | None = None
     locked: Any | None = None
     locktime: int | None = None
     nsec: SecretStr | None = None
     prompt: bool | None = None
+    push: bool | None = None
+    reserve: float | None = None
+    threshold: float | None = None
+    tip: Any | None = None
 
 
 @dataclass
